@@ -1,0 +1,14 @@
+[Unit]
+Description=go-admin service
+After=network.target mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/go-admin
+ExecStart=/opt/go-admin/go-admin
+Restart=always
+RestartSec=5
+EnvironmentFile=/opt/go-admin/.env
+
+[Install]
+WantedBy=multi-user.target

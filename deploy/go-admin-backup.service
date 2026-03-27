@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup go-admin MySQL database
+Wants=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/go-admin
+ExecStart=/opt/go-admin/deploy/mysql-backup.sh
